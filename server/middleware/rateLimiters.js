@@ -1,5 +1,7 @@
 import rateLimit from 'express-rate-limit';
 
+// Limits authentication endpoints to 20 requests per 15-minute window per IP
+// to mitigate brute-force login and OTP abuse.
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
