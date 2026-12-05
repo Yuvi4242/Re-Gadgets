@@ -2,6 +2,7 @@ import { body } from 'express-validator';
 
 // Aligned with actual Complete Profile forms (Customer / ShopOwner / Technician)
 
+// Validates 10-digit phone, 5+ char address, city, and 6-digit pincode for customers.
 export const customerProfileValidator = [
   body('phone').trim().matches(/^\d{10}$/).withMessage('Phone must be exactly 10 digits'),
   body('address').trim().isLength({ min: 5 }).withMessage('Address must be at least 5 characters long'),
@@ -9,6 +10,7 @@ export const customerProfileValidator = [
   body('pincode').trim().matches(/^\d{6}$/).withMessage('Pincode must be exactly 6 digits'),
 ];
 
+// Validates required shop details, 10-digit phone, 6-digit pincode, and optional GST/hours.
 export const shopOwnerProfileValidator = [
   body('shopName').trim().notEmpty().withMessage('Shop Name is required'),
   body('phone').trim().matches(/^\d{10}$/).withMessage('Phone must be exactly 10 digits'),
@@ -20,6 +22,7 @@ export const shopOwnerProfileValidator = [
   body('openingHours').optional().trim().isString(),
 ];
 
+// Validates technician experience (0–50 yrs) and skills (JSON array or comma-separated string).
 export const technicianProfileValidator = [
   body('phone').trim().matches(/^\d{10}$/).withMessage('Phone must be exactly 10 digits'),
   body('experienceYears').isInt({ min: 0, max: 50 }).withMessage('Experience years must be between 0 and 50'),

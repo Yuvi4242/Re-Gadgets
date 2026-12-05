@@ -2,6 +2,8 @@ import bcrypt from 'bcryptjs';
 import { generateOTP } from '../utils/generateOTP.js';
 import OTP from '../models/OTP.js';
 
+// Generates a 6-digit OTP, replaces any prior OTP for the same email/purpose,
+// and stores a bcrypt hash with a 5-minute expiration returning the plaintext code.
 export const createAndSaveOTP = async (email, purpose) => {
   const otp = generateOTP();
   const hashedOtp = await bcrypt.hash(otp, 12);
@@ -21,6 +23,7 @@ export const createAndSaveOTP = async (email, purpose) => {
   return otp; // Return plaintext to send in email
 };
 
+// Validates an OTP against its stored hash and expiry, deleting it after verification or expiry.
 export const verifyOTP = async (email, otp, purpose) => {
   const otpDoc = await OTP.findOne({ email, purpose });
   

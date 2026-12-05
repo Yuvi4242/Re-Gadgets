@@ -10,6 +10,8 @@ const transporter = nodemailer.createTransport({
   }
 });
 
+// Sends HTML email via Gmail SMTP when GMAIL_USER and GMAIL_APP_PASSWORD are set;
+// otherwise logs the email HTML in dev mode and returns null.
 export const sendEmail = async (to, subject, html) => {
   const mailOptions = {
     from: process.env.GMAIL_USER || 'noreply@re-gadgets.com',

@@ -6,6 +6,7 @@ import {
   profileImageStorage,
 } from '../config/cloudinary.js';
 
+// Filters uploaded files by MIME type: PDF-only, image-or-PDF, and image-only.
 const pdfFileFilter = (req, file, cb) => {
   if (file.mimetype === 'application/pdf') {
     cb(null, true);
@@ -30,6 +31,7 @@ const imageFileFilter = (req, file, cb) => {
   }
 };
 
+// Preconfigured single-file Cloudinary upload middlewares with per-field size limits (2–5 MB).
 export const uploadIdProof = multer({
   storage: idProofStorage,
   limits: { fileSize: 5 * 1024 * 1024 },

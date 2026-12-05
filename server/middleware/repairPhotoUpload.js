@@ -106,6 +106,7 @@ class HybridRepairStorage {
   }
 }
 
+// Accepts only JPEG, PNG, and WebP images matching both MIME type and file extension.
 const photoFileFilter = (req, file, cb) => {
   const mimeType = (file.mimetype || '').toLowerCase();
   const ext = path.extname(file.originalname || '').toLowerCase();
@@ -123,6 +124,7 @@ const upload = multer({
   fileFilter: photoFileFilter,
 });
 
+// Wraps multer single('photo') upload (5 MB max) and normalizes Multer/filter errors into 400 JSON responses.
 export const uploadRepairPhotoMiddleware = (req, res, next) => {
   const singleUpload = upload.single('photo');
 

@@ -3,6 +3,7 @@ const handleCastErrorDB = (err) => {
   return { statusCode: 400, message };
 };
 
+// Maps Mongo duplicate-key errors (11000) to a 400 email-already-registered response.
 const handleDuplicateFieldsDB = (err) => {
   const value = err.errmsg ? err.errmsg.match(/(["'])(\\?.)*?\1/)[0] : "field";
   const message = `Duplicate field value: ${value}. Please use another value!`;
@@ -43,6 +44,8 @@ const sendErrorProd = (err, res) => {
   }
 };
 
+// Global Express error-handling middleware normalizing Mongoose/JWT errors;
+// includes stack traces only when NODE_ENV === 'development'.
 export const errorHandler = (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || 'An unexpected error occurred';

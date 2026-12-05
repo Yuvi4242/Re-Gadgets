@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/userModel.js';
 
+// Verifies Bearer JWT, loads the matching user onto req.user, or returns 401.
 export const protect = async (req, res, next) => {
   let token;
 
@@ -49,6 +50,7 @@ export const protect = async (req, res, next) => {
   }
 };
 
+// Populates req.user when a valid Bearer token is present; skips silently otherwise.
 export const optionalAuth = async (req, res, next) => {
   let token;
 
@@ -77,6 +79,7 @@ export const optionalAuth = async (req, res, next) => {
 
 export const requireAuth = protect;
 
+// Role-based guard: allows access only if req.user.role matches one of the permitted roles.
 export const restrictTo = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {

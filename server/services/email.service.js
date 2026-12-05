@@ -1,5 +1,6 @@
 import { sendEmail } from '../utils/email.js';
 
+// Sends a 5-minute verification OTP email using the dark-themed HTML template.
 export const sendOtpEmail = async (email, otp) => {
   const subject = 'Your Verification Code - Re-Gadgets';
   const html = `
@@ -16,6 +17,7 @@ export const sendOtpEmail = async (email, otp) => {
   await sendEmail(email, subject, html);
 };
 
+// Sends a role-specific onboarding confirmation email after profile completion.
 export const sendWelcomeEmail = async (email, role) => {
   const subject = 'Welcome to Re-Gadgets!';
   const html = `
@@ -29,6 +31,7 @@ export const sendWelcomeEmail = async (email, role) => {
   await sendEmail(email, subject, html);
 };
 
+// Sends a password reset email containing a 1-hour reset link.
 export const sendPasswordResetEmail = async (email, resetLink) => {
   const subject = 'Password Reset Request - Re-Gadgets';
   const html = `
