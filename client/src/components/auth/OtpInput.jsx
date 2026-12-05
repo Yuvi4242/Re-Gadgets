@@ -68,5 +68,4 @@ const OtpInput = ({ length = 6, value = '', onChange, error }) => {
     </div>
   );
 };
-
 export default OtpInput;
