@@ -1,5 +1,6 @@
 import { body, validationResult } from 'express-validator';
 
+// Collects express-validator errors and returns a 400 JSON response before continuing.
 export const validateResult = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -12,6 +13,7 @@ export const validateResult = (req, res, next) => {
   next();
 };
 
+// Validation chains for signup, OTP verification, login, email lookup, and password reset.
 export const signupValidator = [
   body('name').trim().notEmpty().withMessage('Name is required'),
   body('email').isEmail().withMessage('Valid email is required').normalizeEmail(),
@@ -42,6 +44,7 @@ export const emailValidator = [
   body('email').isEmail().withMessage('Valid email is required').normalizeEmail(),
 ];
 
+// Requires a reset token and enforces an 8+ char password with uppercase, digit, and symbol.
 export const resetPasswordValidator = [
   body('token').notEmpty().withMessage('Reset token is required'),
   body('newPassword')
